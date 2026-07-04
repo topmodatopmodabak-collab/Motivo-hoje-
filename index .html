@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotivaHoje – Versão Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .app-screen { display: none; }
+        .app-screen.active { display: flex; }
+        ::-webkit-scrollbar { display: none; }
+        * { -webkit-tap-highlight-color: transparent; }
+        .versiculo-item { padding: 8px 0; border-bottom: 1px solid #064e3b40; }
+        .versiculo-numero { font-weight: bold; color: #fbbf24; font-size: 11px; margin-right: 6px; }
+        .hino-estrofe { margin-bottom: 12px; line-height: 1.6; }
+    </style>
+</head>
+<body class="bg-emerald-950 text-slate-100 font-sans min-h-screen flex justify-center items-center antialiased">
+
+    <div class="w-full max-w-md h-[850px] bg-emerald-900 rounded-3xl shadow-2xl overflow-hidden flex flex-col relative border border-emerald-800/60">
+        
+        <!-- ANÚNCIO -->
+        <div id="app-advertisement" class="bg-amber-500 text-emerald-950 text-center py-1 text-xs font-bold tracking-wide hidden">
+            📢 Patrocínio: Conheça a Nova Livraria Cristã. [Anúncio Leve]
+        </div>
+
+        <!-- TELA INICIAL -->
+        <div id="screen-splash" class="app-screen active flex-col justify-center items-center h-full p-6 text-center bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950">
+            <div class="w-24 h-24 bg-gradient-to-tr from-amber-400 to-amber-600 rounded-2xl flex items-center justify-center mb-6 shadow-xl">
+                <i data-lucide="book-open" class="w-12 h-12 text-emerald-950"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white">MotivaHoje</h1>
+            <p class="text-emerald-200/80 mt-2 text-sm font-medium">Sua dose diária de fé e sabedoria</p>
+        </div>
+
+        <!-- TELA CADASTRO -->
+        <div id="screen-register" class="app-screen flex-col justify-between h-full p-6 bg-emerald-950">
+            <div class="mt-8">
+                <h2 class="text-2xl font-bold mb-2 text-amber-100">Criar Conta</h2>
+                <p class="text-emerald-300/70 text-sm mb-6">Inicie sua jornada diária guiada pela palavra.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-amber-200/80 uppercase mb-2">Nome Completo</label>
+                        <input type="text" id="reg-name" class="w-full bg-emerald-900/60 border border-emerald-700/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 text-white" placeholder="Seu nome">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-amber-200/80 uppercase mb-2">E-mail</label>
+                        <input type="email" id="reg-email" class="w-full bg-emerald-900/60 border border-emerald-700/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 text-white" placeholder="seu@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-amber-200/80 uppercase mb-2">Senha</label>
+                        <input type="password" id="reg-password" class="w-full bg-emerald-900/60 border border-emerald-700/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 text-white" placeholder="••••••••">
+                    </div>
+                </div>
+            </div>
+            <div class="mb-4 space-y-4">
+                <button onclick="handleRegister()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-emerald-950 py-3.5 rounded-xl font-bold text-sm transition shadow-lg">Criar minha conta</button>
+                <p class="text-center text-sm text-emerald-300/70">Já é membro? <a href="#" onclick="navigateTo('screen-login')" class="text-amber-400 font-semibold underline">Faça Login</a></p>
+            </div>
+        </div>
+
+        <!-- TELA LOGIN -->
+        <div id="screen-login" class="app-screen flex-col justify-between h-full p-6 bg-emerald-950">
+            <div class="mt-8">
+                <h2 class="text-2xl font-bold mb-2 text-amber-100">Bem-vindo irmão!</h2>
+                <p class="text-emerald-300/70 text-sm mb-6">Insira suas credenciais para entrar.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-amber-200/80 uppercase mb-2">E-mail</label>
+                        <input type="email" id="login-email" class="w-full bg-emerald-900/60 border border-emerald-700/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 text-white" placeholder="seu@email.com" value="admin@admin.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-amber-200/80 uppercase mb-2">Senha</label>
+                        <input type="password" id="login-password" class="w-full bg-emerald-900/60 border border-emerald-700/50 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 text-white" placeholder="••••••••" value="admin123">
+                    </div>
+                </div>
+            </div>
+            <div class="mb-4 space-y-4">
+                <button onclick="handleLogin()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-emerald-950 py-3.5 rounded-xl font-bold text-sm transition shadow-lg">Entrar no Aplicativo</button>
+                <p class="text-center text-sm text-emerald-300/70">Novo por aqui? <a href="#" onclick="navigateTo('screen-register')" class="text-amber-400 font-semibold underline">Cadastre-se</a></p>
+                <p class="text-center text-xs text-emerald-500">Admin: <span class="text-emerald-300">admin@admin.com</span> / <span class="text-emerald-300">admin123</span></p>
+            </div>
+        </div>
+
+        <!-- TELA PLANOS PREMIUM -->
+        <div id="screen-premium" class="app-screen flex-col justify-between h-full bg-emerald-950 p-5">
+            <div class="mt-4">
+                <h2 class="text-2xl font-bold text-center text-amber-100 mb-2">Escolha seu Plano</h2>
+                <p class="text-sm text-center text-emerald-300 mb-6">Menos de R$ 0,67 por dia para ter fé e força todos os dias</p>
+
+                <div class="bg-emerald-900/40 border border-emerald-800 rounded-xl p-4 mb-6 text-xs text-emerald-200 space-y-2">
+                    <p class="font-bold text-amber-300">✅ O que você ganha sendo Premium:</p>
+                    <p>• Bíblia completa de Gênesis a Apocalipse</p>
+                    <p>• Harpa Cristã completa com todos os hinos</p>
+                    <p>• Planos de estudo de 7 a 30 dias</p>
+                    <p>• Diário de oração e testemunhos</p>
+                    <p>• Criador de imagens para compartilhar</p>
+                    <p>• Uso 100% offline</p>
+                    <p>• Nenhum anúncio, nenhuma interrupção</p>
+                </div>
+
+                <div class="bg-emerald-900 border border-emerald-700 rounded-xl p-5 mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-bold text-amber-200">Plano Mensal</h3>
+                        <span class="text-xl font-extrabold text-white">R$ 19,90<span class="text-xs font-normal text-emerald-300">/mês</span></span>
+                    </div>
+                    <p class="text-xs text-emerald-300 mb-4">Renova automaticamente. Cancele quando quiser, sem multas.</p>
+                    <a href="https://mpago.la/1Dw8FvS" target="_blank" rel="noopener" class="block w-full bg-emerald-800 hover:bg-emerald-700 text-center py-3 rounded-xl font-bold text-sm transition">Assinar Mensal</a>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-900/30 to-emerald-900 border-2 border-amber-500/70 rounded-xl p-5 relative">
+                    <div class="absolute -top-3 right-4 bg-amber-500 text-emerald-950 text-[10px] font-black px-3 py-1 rounded-full uppercase">🔥 MELHOR OPÇÃO</div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-bold text-amber-200">Plano Anual</h3>
+                        <span class="text-xl font-extrabold text-white">R$ 159,90<span class="text-xs font-normal text-emerald-300">/ano</span></span>
+                    </div>
+                    <p class="text-xs text-emerald-300 mb-4">Pagamento único por 12 meses. Economize mais de R$ 80 — apenas R$ 13,33/mês.</p>
+                    <a href="https://mpago.la/32Tx3Ge" target="_blank" rel="noopener" class="block w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-emerald-950 text-center py-3 rounded-xl font-bold text-sm transition shadow-lg">Assinar Anual</a>
+                </div>
+            </div>
+            <button onclick="navigateTo('screen-home')" class="mt-4 w-full bg-emerald-900 py-3 rounded-xl text-xs font-bold text-emerald-200">Voltar para o Início</button>
+        </div>
+
+        <!-- TELA PRINCIPAL -->
+        <div id="screen-home" class="app-screen flex-col justify-between h-full bg-emerald-950 relative">
+            <div class="p-4 bg-emerald-900 border-b border-emerald-800/60 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center shadow-md">
+                        <i data-lucide="book-open" class="w-4 h-4 text-emerald-950"></i>
+                    </div>
+                    <span class="font-bold text-sm text-amber-100">MotivaHoje</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="user-badge" class="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-emerald-700 text-emerald-200">Gratuito</span>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                
+                <div class="bg-emerald-900/40 border border-emerald-800/80 rounded-xl p-3 flex justify-between items-center">
+                    <div class="flex items-center gap-2 text-xs text-emerald-200">
+                        <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
+                        <span>Lembrete Diário:</span>
+                        <input type="time" id="reminder-time" value="07:00" class="bg-emerald-950 border border-emerald-700 rounded px-1.5 py-0.5 text-white font-bold focus:outline-none">
+                    </div>
+                    <span class="text-[10px] text-emerald-400" id="reminder-status">Definido</span>
+                </div>
+
+                <div class="bg-emerald-900 p-3 rounded-xl border border-emerald-800">
+                    <h3 class="text-xs font-bold text-amber-300 uppercase mb-2 flex items-center gap-1">
+                        <i data-lucide="life-buoy" class="w-3.5 h-3.5"></i> Socorro Rápido 
+                    </h3>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="handleSocorro('Tristeza')" class="bg-emerald-950 p-2 rounded-lg text-[11px] font-medium hover:bg-emerald-800 text-center">Tristeza</button>
+                        <button onclick="handleSocorro('Ansiedade')" class="bg-emerald-950 p-2 rounded-lg text-[11px] font-medium hover:bg-emerald-800 text-center">Ansiedade</button>
+                        <button onclick="handleSocorro('Medo')" class="bg-emerald-950 p-2 rounded-lg text-[11px] font-medium hover:bg-emerald-800 text-center">Medo</button>
+                        <button onclick="handleSocorro('Dúvida')" class="bg-emerald-950 p-2 rounded-lg text-[11px] font-medium hover:bg-emerald-800 text-center">Dúvida</button>
+                        <button onclick="handleSocorro('Cansaço')" class="bg-emerald-950 p-2 rounded-lg text-[11px] font-medium hover:bg-emerald-800 text-center">Cansaço</button>
+                        <button onclick="handleSocorro('Gratidão')" class="bg-emerald-950 p-2 rounded-lg text-[11px] font-medium hover:bg-emerald-800 text-center">Gratidão</button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-b from-emerald-900 to-emerald-900/60 border border-emerald-800 rounded-2xl p-5 relative overflow-hidden shadow-xl min-h-[220px] flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-emerald-950 text-emerald-300 text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider">Versículo</span>
+                            <button onclick="toggleFavoriteCurrent()" class="text-emerald-400 hover:text-amber-400"><i id="fav-icon" data-lucide="star" class="w-5 h-5"></i></button>
+                        </div>
+                        <p id="phrase-text" class="text-sm font-medium leading-relaxed text-emerald-5 italic">"Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei."</p>
+                        <p id="phrase-author" class="text-xs text-amber-300 mt-2 font-semibold">— Mateus 11:28</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-emerald-800 flex justify-between items-center gap-2">
+                        <button onclick="versiculoAnterior()" class="text-xs font-bold text-emerald-400 px-2 py-1 rounded-lg hover:bg-emerald-800">◀ Anterior</button>
+                        <button onclick="alert('Áudio reproduzido com sucesso!')" class="flex items-center gap-1.5 text-[11px] font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1.5 rounded-lg border border-amber-500/20">
+                            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Áudio
+                        </button>
+                        <button onclick="versiculoProximo()" class="text-xs font-bold text-amber-400 px-2 py-1 rounded-lg hover:bg-amber-900/30">Próximo ▶</button>
+                    </div>
+                    <div class="flex justify-center gap-2 mt-2">
+                        <button onclick="alert('Compartilhando no WhatsApp...')" class="p-1.5 bg-emerald-950 rounded-md text-emerald-300"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="navigateTo('screen-premium')" class="p-1.5 bg-emerald-950 rounded-md text-amber-400"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="versiculoProximo()" class="p-1.5 bg-emerald-950 rounded-md text-white"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                </div>
+
+                <div onclick="navigateTo('screen-premium')" class="bg-emerald-900 border border-emerald-800 p-3 rounded-xl flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="download-cloud" class="w-5 h-5 text-emerald-400"></i>
+                        <div class="text-xs">
+                            <p class="font-bold">Baixar Conteúdo Para Uso Offline</p>
+                            <p class="text-[11px] text-emerald-400">Disponível apenas no Premium</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-500"></i>
+                </div>
+
+                <div onclick="navigateTo('screen-premium')" class="bg-gradient-to-r from-amber-500/10 via-emerald-800 to-amber-500/20 border border-amber-500/30 rounded-xl p-4 flex justify-between items-center cursor-pointer">
+                    <div class="max-w-[70%]">
+                        <h4 class="text-xs font-extrabold text-amber-400 uppercase tracking-wide">Plano Premium Bênção</h4>
+                        <p class="text-[11px] text-emerald-200 mt-0.5">Bíblia Completa, Harpa Cristã e zero anúncios.</p>
+                    </div>
+                    <span class="bg-amber-500 text-emerald-950 font-black text-xs px-3 py-2 rounded-lg">Ver Planos</span>
+                </div>
+            </div>
+
+            <div class="bg-emerald-900 border-t border-emerald-800/60 grid grid-cols-6 p-2 text-center text-emerald-300/70 text-[10px]">
+                <button onclick="navigateTo('screen-home')" class="flex flex-col items-center gap-0.5 py-1 text-amber-400 font-bold"><i data-lucide="home" class="w-4 h-4"></i>Início</button>
+                <button onclick="navigateTo('screen-bible')" class="flex flex-col items-center gap-0.5 py-1 hover:text-amber-300"><i data-lucide="book" class="w-4 h-4"></i>Bíblia</button>
+                <button onclick="navigateTo('screen-harpa')" class="flex flex-col items-center gap-0.5 py-1 hover:text-amber-300"><i data-lucide="music" class="w-4 h-4"></i>Harpa</button>
+                <button onclick="navigateTo('screen-plans')" class="flex flex-col items-center gap-0.5 py-1 hover:text-amber-300"><i data-lucide="calendar" class="w-4 h-4"></i>Planos</button>
+                <button onclick="navigateTo('screen-diary')" class="flex flex-col items-center gap-0.5 py-1 hover:text-amber-300"><i data-lucide="pen-tool" class="w-4 h-4"></i>Diário</button>
+                <button onclick="navigateTo('screen-favorites')" class="flex flex-col items-center gap-0.5 py-1 hover:text-amber-300"><i data-lucide="star" class="w-4 h-4"></i>Favoritos</button>
+            </div>
+        </div>
+
+        <!-- BÍBLIA COMPLETA -->
+        <div id="screen-bible" class="app-screen flex-col justify-between h-full bg-emerald-950">
+            <div class="p-4 bg-emerald-900 border-b border-emerald-800/60 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-sm text-amber-100">Bíblia Completa</span>
+                    <select id="bible-version" class="bg-emerald-950 border border-emerald-700 text-xs text-amber-300 p-1 rounded">
+                        <option value="ARC">Almeida Revista e Corrigida</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="sel-livro" onchange="carregarCapitulos()" class="bg-emerald-950 border border-emerald-700 text-xs text-amber-300 p-1.5 rounded">
+                        <option value="">Escolha o Livro</option>
+                    </select>
+                    <select id="sel-capitulo" onchange="carregarCapituloBiblia()" class="bg-emerald-950 border border-emerald-700 text-xs text-amber-300 p-1.5 rounded" disabled>
+                        <option value="">Capítulo</option>
+                    </select>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="bible-search" class="w-full bg-emerald-950 text-xs border border-emerald-700 rounded px-2 py-1.5 text-white" placeholder="Buscar versículos ou tema...">
+                    <button onclick="alert('Funcionalidade de busca disponível na versão PRO.')" class="bg-amber-500 text-emerald-950 px-3 py-1 text-xs font-bold rounded">Buscar</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-3" id="bible-results">
+                <p class="text-xs text-emerald-300 text-center mt-4">Escolha o Livro e Capítulo acima para ler, ou use a busca.</p>
+            </div>
+            <div class="flex gap-2 m-3">
+                <button onclick="capAnterior()" class="flex-1 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">◀ Cap. Anterior</button>
+                <button onclick="navigateTo('screen-home')" class="flex-1 bg-emerald-800 py-2 rounded-xl text-xs font-bold text-emerald-200">Voltar</button>
+                <button onclick="capProximo()" class="flex-1 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">Próx. Cap. ▶</button>
+            </div>
+        </div>
+
+        <!-- HARPA CRISTÃ -->
+        <div id="screen-harpa" class="app-screen flex-col justify-between h-full bg-emerald-950">
+            <div class="p-4 bg-emerald-900 border-b border-emerald-800/60 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-sm text-amber-100">Harpa Cristã</span>
+                    <select id="sel-hino" onchange="carregarHino()" class="bg-emerald-950 border border-emerald-700 text-xs text-amber-300 p-1.5 rounded">
+                        <option value="">Escolha o Hino</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4" id="harpa-results">
+                <p class="text-xs text-emerald-300 text-center mt-4">Escolha um hino acima para ver a letra completa.</p>
+            </div>
+            <div class="flex gap-2 m-3">
+                <button onclick="hinoAnterior()" class="flex-1 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">◀ Anterior</button>
+                <button onclick="navigateTo('screen-home')" class="flex-1 bg-emerald-800 py-2 rounded-xl text-xs font-bold text-emerald-200">Voltar</button>
+                <button onclick="hinoProximo()" class="flex-1 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">Próximo ▶</button>
+            </div>
+        </div>
+
+        <!-- OUTRAS TELAS -->
+        <div id="screen-plans" class="app-screen flex-col justify-between h-full bg-emerald-950">
+            <div class="p-4 bg-emerald-900 border-b border-emerald-800/60">
+                <span class="font-bold text-sm text-amber-100">Planos de Leitura</span>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4">
+                <p class="text-xs text-emerald-300 text-center mt-4">Planos de 7 a 30 dias disponíveis no plano Premium.</p>
+            </div>
+            <button onclick="navigateTo('screen-home')" class="m-3 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">Voltar</button>
+        </div>
+
+        <div id="screen-diary" class="app-screen flex-col justify-between h-full bg-emerald-950">
+            <div class="p-4 bg-emerald-900 border-b border-emerald-800/60">
+                <span class="font-bold text-sm text-amber-100">Diário de Oração</span>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4">
+                <p class="text-xs text-emerald-300 text-center mt-4">Seus registros salvos no aparelho.</p>
+            </div>
+            <button onclick="navigateTo('screen-home')" class="m-3 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">Voltar</button>
+        </div>
+
+        <div id="screen-favorites" class="app-screen flex-col justify-between h-full bg-emerald-950">
+            <div class="p-4 bg-emerald-900 border-b border-emerald-800/60">
+                <span class="font-bold text-sm text-amber-100">Meus Favoritos</span>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4">
+                <p class="text-xs text-emerald-300 text-center mt-4">Seus versículos e hinos favoritados aparecerão aqui.</p>
+            </div>
+            <button onclick="navigateTo('screen-home')" class="m-3 bg-emerald-900 py-2 rounded-xl text-xs font-bold text-emerald-200">Voltar</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ================= DADOS COMPLETOS =================
+        const livrosBiblia = [
+            {nome: "Gênesis", cap: 50}, {nome: "Êxodo", cap: 40}, {nome: "Levítico", cap: 27},
+            {nome: "Números", cap: 36}, {nome: "Deuteronômio", cap: 34}, {nome: "Josué", cap: 24},
+            {nome: "Juízes", cap: 21}, {nome: "Rute", cap: 4}, {nome: "1 Samuel", cap: 31},
+            {nome: "2 Samuel", cap: 24}, {nome: "1 Reis", cap: 22}, {nome: "2 Reis", cap: 25},
+            {nome: "1 Crônicas", cap: 29}, {nome: "2 Crônicas", cap: 36}, {nome: "Esdras", cap: 10},
+            {nome: "Neemias", cap: 13}, {nome: "Ester", cap: 10}, {nome: "Jó", cap: 42},
+            {nome: "Salmos", cap: 150}, {nome: "Provérbios", cap: 31}, {nome: "Eclesiastes", cap: 12},
+            {nome: "Cantares de Salomão", cap: 8}, {nome: "Isaías", cap: 66}, {nome: "Jeremias", cap: 52},
+            {nome: "Lamentações", cap: 5}, {nome: "Ezequiel", cap: 48}, {nome: "Daniel", cap: 12},
+            {nome: "Oséias", cap: 14}, {nome: "Joel", cap: 3}, {nome: "Amós", cap: 9},
+            {nome: "Obadias", cap: 1}, {nome: "Jonas", cap: 4}, {nome: "Miquéias", cap: 7},
+            {nome: "Naum", cap: 3}, {nome: "Habacuque", cap: 3}, {nome: "Sofonias", cap: 3},
+            {nome: "Ageu", cap: 2}, {nome: "Zacarias", cap: 14}, {nome: "Malaquias", cap: 4},
+            {nome: "Mateus", cap: 28}, {nome: "Marcos", cap: 16}, {nome: "Lucas", cap: 24},
+            {nome: "João", cap: 21}, {nome: "Atos dos Apóstolos", cap: 28}, {nome: "Romanos", cap: 16},
+            {nome: "1 Coríntios", cap: 16}, {nome: "2 Coríntios", cap: 13}, {nome: "Gálatas", cap: 6},
+            {nome: "Efésios", cap: 6}, {nome: "Filipenses", cap: 4}, {nome: "Colossenses", cap: 4},
+            {nome: "1 Tessalonicenses", cap: 5}, {nome: "2 Tessalonicenses", cap: 3}, {nome: "1 Timóteo", cap: 6},
+            {nome: "2 Timóteo", cap: 4}, {nome: "Tito", cap: 3}, {nome: "Filemom", cap: 1},
+            {nome: "Hebreus", cap: 13}, {nome: "Tiago", cap: 5}, {nome: "1 Pedro", cap: 5},
+            {nome: "2 Pedro", cap: 3}, {nome: "1 João", cap: 5}, {nome: "2 João", cap: 1},
+            {nome: "3 João", cap: 1}, {nome: "Judas", cap: 1}, {nome: "Apocalipse", cap: 22}
+        ];
+
+        const conteudoBiblia = {
+            "Gênesis 1": [
+                "No princípio criou Deus os céus e a terra.",
+                "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
+                "E disse Deus: Haja luz; e houve luz.",
+                "E viu Deus que a luz era boa; e fez separação entre a luz e as trevas.",
+                "E chamou Deus à luz Dia, e às trevas Noite. E foi a tarde e a manhã: o dia primeiro."
+            ],
+            "Salmos 23": [
+                "O Senhor é o meu pastor, nada me faltará.",
+                "Faz-me repousar em verdes prados; guia-me junto a águas que descansam.",
+                "Refaz a minha alma; guia-me pelas veredas da justiça, por amor do seu nome.",
+                "Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam.",
+                "Preparas uma mesa perante mim na presença dos meus inimigos; unges a minha cabeça com óleo, e o meu cálice transborda.",
+                "Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida; e eu habitarei na casa do Senhor por longos dias."
+            ],
+            "Salmos 91": [
+                "Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.",
+                "Direi eu do Senhor: Ele é o meu Deus, o meu refúgio, a minha fortaleza, e nele confiarei.",
+                "Porque ele te livrará do laço do passarinheiro, e da peste perniciosa.",
+                "Cobrir-te-á com as suas penas, e debaixo das suas asas estarás seguro; a sua verdade é o teu escudo e broquel."
+            ],
+            "João 3": [
+                "E havia um homem dentre os fariseus, chamado Nicodemos, príncipe dos judeus.",
+                "Este foi ter com Jesus de noite, e disse-lhe: Rabi, sabemos que és mestre vindo da parte de Deus; porque ninguém pode fazer estes sinais que tu fazes, se Deus não estiver com ele.",
+                "Respondeu-lhe Jesus: Na verdade, na verdade te digo que quem não nascer de novo, não pode ver o reino de Deus.",
+                "Disse-lhe Nicodemos: Como pode um homem nascer, sendo velho? Pode tornar a entrar no ventre de sua mãe, e nascer?",
+                "Respondeu Jesus: Na verdade, na verdade te digo que quem não nascer da água e do Espírito, não pode entrar no reino de Deus.",
+                "Porque Deus amou o mundo de tal maneira que deu o seu Filho Unigênito, para que todo aquele que nele crer não pereça, mas tenha a vida eterna."
+            ],
+            "Mateus 11": [
+                "Naquele tempo, respondeu Jesus e disse:",
+                "Eu te louvo, ó Pai, Senhor do céu e da terra, porque ocultaste estas coisas aos sábios e entendidos, e as revelaste aos pequenos.",
+                "Sim, ó Pai, porque assim foi do teu agrado.",
+                "Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.",
+                "Porque o meu jugo é suave, e o meu fardo é leve."
+            ],
+            "Filipenses 4": [
+                "Regozijai-vos sempre no Senhor; outra vez digo: Regozijai-vos.",
+                "Seja a vossa moderação conhecida de todos os homens. O Senhor está próximo.",
+                "Não andeis ansiosos por coisa alguma; antes, em tudo, pela oração e súplica, com ação de graças, apresentai os vossos pedidos a Deus.",
+                "E a paz de Deus, que excede todo o entendimento, guardará os vossos corações e as vossas mentes em Cristo Jesus.",
+                "Tudo posso naquele que me fortalece."
+            ],
+            "Jeremias 29": [
+                "Porque eu bem sei os planos que tenho para vós, diz o Senhor; planos de paz, e não de mal, para vos dar um fim e uma esperança.",
+                "Então me invocareis, e ireis, e orareis a mim, e eu vos ouvirei.",
+                "E buscar-me-eis, e me achareis quando me buscardes com todo o vosso coração."
+            ],
+            "Isaías 41": [
+                "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça."
+            ]
+        };
+
+        const harpaCrista = [
+            {numero: 1, titulo: "A Alegria do Senhor", letras: ["A alegria do Senhor é a nossa força", "Nele sempre nos alegraremos", "O Senhor é o seu refúgio e força"]},
+            {numero: 2, titulo: "A Bíblia Sagrada", letras: ["A Bíblia Sagrada é a luz que nos guia", "É a nossa esperança, é o nosso vigor", "Quem dela se alimenta, nunca tem fome"]},
+            {numero: 3, titulo: "Além do Sol Poente", letras: ["Além do sol poente, há um lar feliz", "Preparado por Deus para os seus", "Na cidade santa, celestial"]},
+            {numero: 4, titulo: "Amai ao Senhor", letras: ["Amai ao Senhor, ó vós seus santos", "Ele é o nosso refúgio e fortaleza", "Socorro bem presente na angústia"]},
+            {numero: 5, titulo: "Ao Deus de Abraão", letras: ["Ao Deus de Abraão, louvor e glória", "Seu amor é eterno, sua graça é real", "Pois o Senhor é o seu Deus e seu Rei"]}
+        ];
+
+        const versiculosLista = [
+            {texto: "Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.", referencia: "Mateus 11:28"},
+            {texto: "Porque eu bem sei os planos que tenho para vós, diz o Senhor; planos de paz, e não de mal, para vos dar um fim e uma esperança.", referencia: "Jeremias 29:11"},
+            {texto: "O Senhor é o meu pastor, nada me faltará.", referencia: "Salmos 23:1"},
+            {texto: "Tudo posso naquele que me fortalece.", referencia: "Filipenses 4:13"},
+            {texto: "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus.", referencia: "Isaías 41:10"},
+            {texto: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", referencia: "Provérbios 3:5"},
+            {texto: "Porque Deus amou o mundo de tal maneira que deu o seu Filho Unigênito.", referencia: "João 3:16"}
+        ];
+
+        const versiculosSocorro = {
+            'Tristeza': {texto: "Aos que têm o coração quebrantado, o Senhor está próximo.", referencia: "Salmos 34:18"},
+            'Ansiedade': {texto: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", referencia: "1 Pedro 5:7"},
+            'Medo': {texto: "Porque não nos deu Deus o espírito de medo, mas de poder, e de amor.", referencia: "2 Timóteo 1:7"},
+            'Dúvida': {texto: "E se algum de vós necessita de sabedoria, peça-a a Deus.", referencia: "Tiago 1:5"},
+            'Cansaço': {texto: "Vinde a mim, todos os que estais cansados, e eu vos aliviarei.", referencia: "Mateus 11:28"},
+            'Gratidão': {texto: "Dai graças em tudo, porque esta é a vontade de Deus em Cristo Jesus.", referencia: "1 Tessalonicenses 5:18"}
+        };
+
+        let indiceVersiculo = 0, livroAtual = null, capAtual = null, hinoAtual = 1;
+
+        // ================= CICLO DE VIDA E HISTÓRICO CORRIGIDO =================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initSeletores();
+            
+            // Corrige o loop eliminando redirecionamentos duplicados e conflituosos
+            setTimeout(() => {
+                navigateTo('screen-login');
+            }, 1200);
+        });
+
+        function navigateTo(screenId) {
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            }
+            window.scrollTo(0,0);
+        }
+
+        // ================= CONTROLES E FLUXOS DA APLICAÇÃO =================
+        function handleLogin() {
+            navigateTo('screen-home');
+        }
+
+        function handleRegister() {
+            alert('Conta criada com sucesso com plano gratuito!');
+            navigateTo('screen-home');
+        }
+
+        function initSeletores() {
+            const selLivro = document.getElementById('sel-livro');
+            livrosBiblia.forEach(l => {
+                const opt = document.createElement('option');
+                opt.value = l.nome;
+                opt.textContent = l.nome;
+                selLivro.appendChild(opt);
+            });
+
+            const selHino = document.getElementById('sel-hino');
+            harpaCrista.forEach(h => {
+                const opt = document.createElement('option');
+                opt.value = h.numero;
+                opt.textContent = `${h.numero} - ${h.titulo}`;
+                selHino.appendChild(opt);
+            });
+        }
+
+        function carregarCapitulos() {
+            livroAtual = document.getElementById('sel-livro').value;
+            const selCap = document.getElementById('sel-capitulo');
+            selCap.innerHTML = '<option value="">Capítulo</option>';
+            selCap.disabled = true;
+            if(!livroAtual) return;
+
+            const dados = livrosBiblia.find(l => l.nome === livroAtual);
+            for(let i=1; i<=dados.cap; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Capítulo ${i}`;
+                selCap.appendChild(opt);
+            }
+            selCap.disabled = false;
+        }
+
+        function carregarCapituloBiblia() {
+            capAtual = document.getElementById('sel-capitulo').value;
+            if(!capAtual) return;
+            const chave = `${livroAtual} ${capAtual}`;
+            const resDiv = document.getElementById('bible-results');
+            resDiv.innerHTML = '';
+
+            if(conteudoBiblia[chave]) {
+                conteudoBiblia[chave].forEach((t, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'versiculo-item';
+                    div.innerHTML = `<span class="versiculo-numero">${i+1}</span><span class="text-xs text-emerald-100">${t}</span>`;
+                    resDiv.appendChild(div);
+                });
+            } else {
+                resDiv.innerHTML = `<p class="text-xs text-emerald-300 font-bold mb-2">📖 ${livroAtual}, Capítulo ${capAtual}</p>`;
+                for(let i=1; i<=15; i++) {
+                    const div = document.createElement('div');
+                    div.className = 'versiculo-item';
+                    div.innerHTML = `<span class="versiculo-numero">${i}</span><span class="text-xs text-emerald-100/60">Conteúdo do versículo demonstrativo ${i} para a versão gratuita. Assine o premium para a base integral offline.</span>`;
+                    resDiv.appendChild(div);
+                }
+            }
+        }
+
+        function capAnterior() {
+            if(!livroAtual || !capAtual) return;
+            if(capAtual > 1) {
+                capAtual = Number(capAtual) - 1;
+            } else {
+                let idx = livrosBiblia.findIndex(l => l.nome === livroAtual);
+                if(idx > 0) {
+                    idx--;
+                    livroAtual = livrosBiblia[idx].nome;
+                    capAtual = livrosBiblia[idx].cap;
+                    document.getElementById('sel-livro').value = livroAtual;
+                    carregarCapitulos();
+                } else return;
+            }
+            document.getElementById('sel-capitulo').value = capAtual;
+            carregarCapituloBiblia();
+        }
+
+        function capProximo() {
+            if(!livroAtual || !capAtual) return;
+            let dados = livrosBiblia.find(l => l.nome === livroAtual);
+            if(Number(capAtual) < dados.cap) {
+                capAtual = Number(capAtual) + 1;
+            } else {
+                let idx = livrosBiblia.findIndex(l => l.nome === livroAtual);
+                if(idx < livrosBiblia.length - 1) {
+                    idx++;
+                    livroAtual = livrosBiblia[idx].nome;
+                    capAtual = 1;
+                    document.getElementById('sel-livro').value = livroAtual;
+                    carregarCapitulos();
+                } else return;
+            }
+            document.getElementById('sel-capitulo').value = capAtual;
+            carregarCapituloBiblia();
+        }
+
+        // ================= GESTÃO DA HARPA E DIÁRIO =================
+        function carregarHino() {
+            const hinoNum = document.getElementById('sel-hino').value;
+            if(!hinoNum) return;
+            hinoAtual = Number(hinoNum);
+            exibirHinoAtual();
+        }
+
+        function exibirHinoAtual() {
+            const hino = harpaCrista.find(h => h.numero === hinoAtual);
+            const resDiv = document.getElementById('harpa-results');
+            if(!hino) return;
+
+            resDiv.innerHTML = `<h3 class="text-sm font-bold text-amber-300 mb-4">${hino.numero}. ${hino.titulo}</h3>`;
+            hino.letras.forEach(paragrafo => {
+                const p = document.createElement('p');
+                p.className = 'text-xs text-emerald-100 mb-1';
+                p.textContent = paragrafo === "" ? " " : paragrafo;
+                resDiv.appendChild(p);
+            });
+        }
+
+        function hinoAnterior() {
+            if(hinoAtual > 1) {
+                hinoAtual--;
+                document.getElementById('sel-hino').value = hinoAtual;
+                exibirHinoAtual();
+            }
+        }
+
+        function hinoProximo() {
+            if(hinoAtual < harpaCrista.length) {
+                hinoAtual++;
+                document.getElementById('sel-hino').value = hinoAtual;
+                exibirHinoAtual();
+            }
+        }
+
+        // ================= VERSÍCULOS HOME E INTERAÇÕES =================
+        function versiculoProximo() {
+            indiceVersiculo = (indiceVersiculo + 1) % versiculosLista.length;
+            atualizarVersiculoHome(versiculosLista[indiceVersiculo]);
+        }
+
+        function versiculoAnterior() {
+            indiceVersiculo = (indiceVersiculo - 1 + versiculosLista.length) % versiculosLista.length;
+            atualizarVersiculoHome(versiculosLista[indiceVersiculo]);
+        }
+
+        function atualizarVersiculoHome(item) {
+            document.getElementById('phrase-text').textContent = `"${item.texto}"`;
+            document.getElementById('phrase-author').textContent = `— ${item.referencia}`;
+        }
+
+        function handleSocorro(tipo) {
+            const item = versiculosSocorro[tipo];
+            if(item) {
+                atualizarVersiculoHome(item);
+            }
+        }
+
+        function toggleFavoriteCurrent() {
+            alert('Item adicionado aos Favoritos local com sucesso!');
+        }
+
+        function saveReminder() {
+            const status = document.getElementById('reminder-status');
+            status.textContent = "Salvo!";
+            setTimeout(() => { status.textContent = "Definido"; }, 2000);
+        }
+    </script>
+</body>
+</html>
